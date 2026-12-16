@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include "logging.h"
 
-Cpu::Cpu(Bus& bus_) : bus(bus_), ucode(GAMEBOY_OPCODES_JSON){}
+Cpu::Cpu(Memory& mem_) : mem(mem_), ucode(GAMEBOY_OPCODES_JSON){}
 
 void Cpu::reset() {
     this->a = 0;
@@ -18,7 +18,7 @@ void Cpu::reset() {
 }
 
 uint8_t Cpu::fetch8() {
-    return bus.read(pc++);
+    return mem.read(pc++);
 }
 
 bool Cpu::get_z_flag() {
@@ -123,7 +123,7 @@ int Cpu::step() {
         case 0x86:
             {
                 uint16_t hl = static_cast<uint16_t>(h)<<8 | l;
-                add8(bus.read(hl));
+                add8(mem.read(hl));
             }
             break;
         case 0x87:
@@ -150,7 +150,7 @@ int Cpu::step() {
         case 0x8e:
             {
                 uint16_t hl = static_cast<uint16_t>(h)<<8 | l;
-                adc8(bus.read(hl));
+                adc8(mem.read(hl));
                 break;
             }
         case 0x8f:

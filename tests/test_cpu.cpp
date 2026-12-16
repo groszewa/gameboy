@@ -4,11 +4,11 @@
 #include <doctest/doctest.h>
 
 #include "cpu.h"
-#include "bus.h"
+#include "flat_memory.h"
 
 TEST_CASE("flag getters and setters") {
-    Bus bus;
-    Cpu cpu(bus);
+    FlatMemory mem;
+    Cpu cpu(mem);
     cpu.reset();
 
     SUBCASE("setters accumulate") {

@@ -1,14 +1,14 @@
 #pragma once
 
 #include <cstdint>
-#include "bus.h"
+#include "memory.h"
 #include "microcode.h"
 
 // Sharp LR35902 CPU core.
 // Reference: Pan Docs (https://gbdev.io/pandocs/) — CPU registers & instruction set.
 class Cpu {
 public:
-    explicit Cpu(Bus& bus);
+    explicit Cpu(Memory& mem);
     void reset();
 
     // Executes a single instruction and returns elapsed cycles
@@ -35,7 +35,7 @@ public:
     void set_c_flag(bool v);
 
 private:
-    Bus& bus;
+    Memory& mem;
     Microcode ucode;
 
     uint8_t fetch8();
