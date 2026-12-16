@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <array>
 
+#include "address_map.h"
 #include "memory.h"
 
 // Memory bus: decodes the 16-bit address space into cartridge ROM/RAM,
